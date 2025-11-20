@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เข้าสู่ระบบ - ร้านขนมไทยโบราณ</title>
+  <base href="./">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- เพิ่มลิงก์ไปยังไฟล์ CSS หลัก -->
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">ขนมไทยโบราณ</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">หน้าแรก</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">สินค้า</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">ทีมงาน</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">เกี่ยวกับเรา</a></li>
+          <li class="nav-item">
+            <a href="cart.html" class="nav-link ps-3">
+              <i class="fas fa-shopping-cart cart-icon"></i>
+            </a>
+          </li>
+          <li class="nav-item"><a class="nav-link active" href="login.html">เข้าสู่ระบบ</a></li>
+          <li class="nav-item"><a class="nav-link" href="admin-login.html">Admin</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="login-section">
+    <div class="login-visual-side d-none d-lg-flex">
+      <div class="login-visual-content">
+        <h2>ยินดีต้อนรับกลับ</h2>
+        <p class="lead">เข้าสู่ระบบเพื่อสั่งซื้อขนมไทยโบราณที่คุณรัก</p>
+      </div>
+    </div>
+
+    <div class="login-form-side">
+      <div class="login-form-container">
+        <form id="loginForm" novalidate>
+          <div class="mb-3">
+            <label for="email" class="form-label">อีเมล</label>
+            <input type="email" class="form-control" id="email" placeholder="example@email.com" required>
+            <div class="invalid-feedback" id="emailError"></div>
+          </div>
+          <div class="mb-3">
+            <label for="password" class="form-label">รหัสผ่าน</label>
+            <input type="password" class="form-control" id="password" placeholder="•••••" required>
+            <div class="invalid-feedback" id="passwordError"></div>
+          </div>
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="form-check">
+              <input type="checkbox" class="form-check-input" id="rememberMe">
+              <label class="form-check-label" for="rememberMe">จำฉันไว้</label>
+            </div>
+            <a href="#" class="text-decoration-none" style="color: #2d6a4f;">ลืมรหัสผ่าน?</a>
+          </div>
+          <button type="submit" class="btn btn-login">เข้าสู่ระบบ</button>
+        </form>
+        <div class="divider">
+          <span>หรือ</span>
+        </div>
+        <div class="d-grid gap-2">
+          <a href="#" class="social-btn btn-facebook">
+            <i class="fab fa-facebook-f me-2"></i> เข้าสู่ระบบด้วย Facebook
+          </a>
+          <a href="#" class="social-btn btn-google">
+            <i class="fab fa-google me-2"></i> เข้าสู่ระบบด้วย Google
+          </a>
+        </div>
+        <p class="text-center mt-4 mb-0">
+          ยังไม่มีบัญชี? <a href="register.html" style="color: #2d6a4f; font-weight: 600;">สมัครเลย</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container"></div>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 ร้านขนมไทยโบราณ. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // ตรวจสอบว่ามีการล็อกอินอยู่แล้วหรือไม่
+      const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+      if (isLoggedIn) {
+        window.location.href = 'index.html';
+        return;
+      }
+
+      // สร้างข้อมูลตัวอย่างของผู้ใช้ถ้ายังไม่มี
+      if (!localStorage.getItem('users')) {
+        const users = [
+          {
+            id: 1,
+            email: 'user@example.com',
+            password: 'password123',
+            name: 'ผู้ใช้ทดสอบ',
+            isAdmin: false
+          }
+        ];
+        localStorage.setItem('users', JSON.stringify(users));
+      }
+
+      // ฟังก์ชันสำหรับแสดง Toast แจ้งเตือน
+      function showToast(message, type = 'success') {
+        const toastContainer = document.querySelector('.toast-container');
+        const toastElement = document.createElement('div');
+        toastElement.className = `toast align-items-center text-white bg-${type} border-0`;
+        toastElement.setAttribute('role', 'alert');
+        toastElement.innerHTML = `
+          <div class="d-flex">
+            <div class="toast-body">${message}</div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+          </div>
+        `;
+        toastContainer.appendChild(toastElement);
+        const toast = new bootstrap.Toast(toastElement);
+        toast.show();
+        toastElement.addEventListener('hidden.bs.toast', () => {
+          toastElement.remove();
+        });
+      }
+
+      // ฟังก์ชันสำหรับตรวจสอบความถูกต้องของฟอร์ม
+      function validateForm() {
+        let isValid = true;
+        const email = document.getElementById('email');
+        const password = document.getElementById('password');
+        const emailError = document.getElementById('emailError');
+        const passwordError = document.getElementById('passwordError');
+
+        // รีเซ็ตข้อความแสดงข้อผิดพลาด
+        email.classList.remove('is-invalid');
+        password.classList.remove('is-invalid');
+        emailError.textContent = '';
+        passwordError.textContent = '';
+
+        // ตรวจสอบอีเมล
+        if (!email.value.trim()) {
+          email.classList.add('is-invalid');
+          emailError.textContent = 'กรุณากรอกอีเมล';
+          isValid = false;
+        } else if (!isValidEmail(email.value)) {
+          email.classList.add('is-invalid');
+          emailError.textContent = 'รูปแบบอีเมลไม่ถูกต้อง';
+          isValid = false;
+        }
+
+        // ตรวจสอบรหัสผ่าน
+        if (!password.value.trim()) {
+          password.classList.add('is-invalid');
+          passwordError.textContent = 'กรุณากรอกรหัสผ่าน';
+          isValid = false;
+        }
+
+        return isValid;
+      }
+
+      // ฟังก์ชันสำหรับตรวจสอบรูปแบบอีเมล
+      function isValidEmail(email) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email);
+      }
+
+      // จัดการการส่งฟอร์ม
+      document.getElementById('loginForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+        
+        if (!validateForm()) {
+          return;
+        }
+
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        const rememberMe = document.getElementById('rememberMe').checked;
+
+        // ดึงข้อมูลผู้ใช้จาก localStorage
+        const users = JSON.parse(localStorage.getItem('users')) || [];
+        
+        // ค้นหาผู้ใช้ที่ตรงกับอีเมลและรหัสผ่าน
+        const user = users.find(u => u.email === email && u.password === password);
+        
+        if (user) {
+          // เก็บข้อมูลการล็อกอิน
+          localStorage.setItem('isLoggedIn', 'true');
+          localStorage.setItem('isAdmin', user.isAdmin ? 'true' : 'false');
+          localStorage.setItem('user', JSON.stringify({
+            id: user.id,
+            email: user.email,
+            name: user.name,
+            isAdmin: user.isAdmin
+          }));
+          
+          // ถ้าเลือกจำฉันไว้ ให้เก็บอีเมลไว้
+          if (rememberMe) {
+            localStorage.setItem('rememberedEmail', email);
+          } else {
+            localStorage.removeItem('rememberedEmail');
+          }
+          
+          showToast('เข้าสู่ระบบสำเร็จ!', 'success');
+          
+          // รอ 1.5 วินาทีแล้วนำทางไปหน้าแรก
+          setTimeout(() => {
+            window.location.href = 'index.html';
+          }, 1500);
+        } else {
+          showToast('อีเมลหรือรหัสผ่านไม่ถูกต้อง', 'danger');
+        }
+      });
+
+      // ถ้ามีอีเมลที่จำไว้ ให้กรอกลงในช่องอีเมล
+      const rememberedEmail = localStorage.getItem('rememberedEmail');
+      if (rememberedEmail) {
+        document.getElementById('email').value = rememberedEmail;
+        document.getElementById('rememberMe').checked = true;
+      }
+    });
+  </script>
+</body>
+</html>

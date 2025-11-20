@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ร้านขนมไทยโบราณ</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">ขนมไทยโบราณ</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="index.html">หน้าแรก</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">สินค้า</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">ทีมงาน</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">เกี่ยวกับเรา</a></li>
+          <li class="nav-item"><a class="nav-link" href="register.html">เข้าสู่ระบบ</a></li>
+          <li class="nav-item">
+            <a href="cart.html" class="nav-link ps-3">
+              <i class="fas fa-shopping-cart cart-icon"></i>
+            </a>
+          </li>
+          
+          <!-- ปุ่มเข้าสู่ระบบที่รวมกัน -->
+          <li class="nav-item" id="loginMenu">
+            <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#loginModal">
+              <i class="fas fa-sign-in-alt"></i> เข้าสู่ระบบ
+            </a>
+          </li>
+          
+          <!-- เมนูสำหรับแอดมิน (แสดงเมื่อล็อกอินแล้ว) -->
+          <li class="nav-item" id="adminMenu" style="display:none;">
+            <a class="nav-link" href="admin.html"><i class="fas fa-tools"></i> แผงควบคุม</a>
+          </li>
+          
+          <!-- ปุ่มออกจากระบบ (แสดงเมื่อล็อกอินแล้ว) -->
+          <li class="nav-item" id="logoutMenu" style="display:none;">
+            <a class="nav-link" href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> ออกจากระบบ</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <h1 class="display-4">รสชาติแท้... จากใจคนไทย</h1>
+      <p class="lead">ขนมไทยโบราณ ทำจากวัตถุดิบธรรมชาติ หวานมันละมุนถูกใจ</p>
+      <a href="products.html" class="btn btn-hero btn-lg">สั่งซื้อเลย</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="promo-section">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="promo-card" style="background-image: url('เซตขนมมงคล.jpeg');">
+              <div class="promo-overlay"></div>
+              <div class="promo-content">
+                <h3>เซตขนมมงคล</h3>
+                <p>เสริมดวงชะตา เรียกทรัพย์ เหมาะสำหรับงานมงคลและทำบุญ</p>
+                <a href="#" class="btn">สั่งเซตนี้</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="promo-card" style="background-image: url('เซตมะม่วง.png');">
+              <div class="promo-overlay"></div>
+              <div class="promo-content">
+                <h3>เซตมะม่วง-ข้าวเหนียวมูล</h3>
+                <p>ความอร่อยคลาสสิกที่หวานฉ่ำ หอมมัน กลมกล่อม</p>
+                <a href="#" class="btn">สั่งเซตนี้</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="products" class="container py-5">
+      <h2 class="text-center section-title">สินค้าแนะนำ</h2>
+      <div class="row g-4">
+        <div class="col-lg-3 col-md-6 col-12">
+          <div class="card p-3 text-center product-card">
+            <img src="ใส่ไส้.png" class="product-img">
+            <h5 class="mt-3">ขนมใส่ไส้</h5>
+            <p class="text-muted small">ใบเตยหอมสด ห่อด้วยกะทิหวานละมุน</p>
+            <p class="fw-bold price">20 บาท</p>
+            <button class="btn btn-add-cart w-100" data-name="ขนมใส่ไส้" data-price="20" data-image="https://via.placeholder.com/400x300?text=ใส่ไส้">
+              <i class="fas fa-cart-plus"></i> เพิ่มลงตะกร้า
+            </button>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 col-12">
+          <div class="card p-3 text-center product-card">
+            <img src="ทองหยอด.jpg" class="product-img">
+            <h5 class="mt-3">ทองหยอด</h5>
+            <p class="text-muted small">หวานกำลังดี เนื้อเนียนละลายในปาก</p>
+            <p class="fw-bold price">25 บาท</p>
+            <button class="btn btn-add-cart w-100" data-name="ทองหยอด" data-price="25" data-image="https://via.placeholder.com/400x300?text=ทองหยอด">
+              <i class="fas fa-cart-plus"></i> เพิ่มลงตะกร้า
+            </button>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 col-12">
+          <div class="card p-3 text-center product-card">
+            <img src="หม้อแกง.jpg" class="product-img">
+            <h5 class="mt-3">หม้อแกง</h5>
+            <p class="text-muted small">หอมไข่ หวานมัน เนื้อเนียนแน่น</p>
+            <p class="fw-bold price">30 บาท</p>
+            <button class="btn btn-add-cart w-100" data-name="หม้อแกง" data-price="30" data-image="https://via.placeholder.com/400x300?text=หม้อแกง">
+              <i class="fas fa-cart-plus"></i> เพิ่มลงตะกร้า
+            </button>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 col-12">
+          <div class="card p-3 text-center product-card">
+            <img src="บุหหลั่นดั้นเมฆ.jpg" class="product-img">
+            <h5 class="mt-3">บุหลันดั้นเมฆ</h5>
+            <p class="text-muted small">ขนมสีฟ้า ไข่แดงกลางชวนหลงใหล</p>
+            <p class="fw-bold price">35 บาท</p>
+            <button class="btn btn-add-cart w-100" data-name="บุหลันดั้นเมฆ" data-price="35" data-image="https://via.placeholder.com/400x300?text=บุหลันดั้นเมฆ">
+              <i class="fas fa-cart-plus"></i> เพิ่มลงตะกร้า
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal สำหรับเลือกประเภทการเข้าสู่ระบบ -->
+  <div class="modal fade login-modal" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="loginModalLabel">เลือกประเภทการเข้าสู่ระบบ</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="login-option" onclick="goToLogin('customer')">
+            <i class="fas fa-user"></i>
+            <h5>ลูกค้า</h5>
+            <p>เข้าสู่ระบบเพื่อสั่งซื้อสินค้าและติดตามสถานะการสั่งซื้อ</p>
+          </div>
+          <div class="login-option" onclick="goToLogin('admin')">
+            <i class="fas fa-user-shield"></i>
+            <h5>แอดมิน</h5>
+            <p>เข้าสู่ระบบเพื่อจัดการสินค้าและคำสั่งซื้อ</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container"></div>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 ร้านขนมไทยโบราณ. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="style.css"></script>
+  <script>
+    // ฟังก์ชันสำหรับเพิ่มสินค้าลงตะกร้า
+    function addToCart(name, price, image) {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const existingProduct = cart.find(item => item.name === name);
+      if (existingProduct) {
+        existingProduct.quantity += 1;
+      } else {
+        cart.push({ name, price, image, quantity: 1 });
+      }
+      localStorage.setItem('cart', JSON.stringify(cart));
+      showToast(`เพิ่ม "${name}" ลงตะกร้าแล้ว!`);
+    }
+    
+    // ฟังก์ชันแสดง Toast แจ้งเตือน
+    function showToast(message) {
+      const toastContainer = document.querySelector('.toast-container');
+      const toastElement = document.createElement('div');
+      toastElement.className = 'toast align-items-center text-white bg-success border-0';
+      toastElement.setAttribute('role', 'alert');
+      toastElement.innerHTML = `
+        <div class="d-flex">
+          <div class="toast-body">${message}</div>
+          <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+      `;
+      toastContainer.appendChild(toastElement);
+      const toast = new bootstrap.Toast(toastElement);
+      toast.show();
+      toastElement.addEventListener('hidden.bs.toast', () => {
+        toastElement.remove();
+      });
+    }
+    
+    // ฟังก์ชันสำหรับนำทางไปหน้าเข้าสู่ระบบตามประเภท
+    function goToLogin(type) {
+      if (type === 'customer') {
+        window.location.href = 'login.html';
+      } else if (type === 'admin') {
+        window.location.href = 'admin-login.html';
+      }
+    }
+    
+    // ตรวจสอบสถานะการล็อกอินเมื่อโหลดหน้า
+    document.addEventListener('DOMContentLoaded', function() {
+      const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+      const isAdmin = localStorage.getItem('isAdmin') === 'true';
+      
+      if (isLoggedIn) {
+        document.getElementById('loginMenu').style.display = 'none';
+        
+        if (isAdmin) {
+          document.getElementById('adminMenu').style.display = 'block';
+        }
+        
+        document.getElementById('logoutMenu').style.display = 'block';
+      }
+    });
+    
+    // ฟังก์ชันสำหรับออกจากระบบ
+    document.getElementById('logoutBtn').addEventListener('click', function(e) {
+      e.preventDefault();
+      localStorage.removeItem('isLoggedIn');
+      localStorage.removeItem('isAdmin');
+      localStorage.removeItem('user');
+      
+      document.getElementById('loginMenu').style.display = 'block';
+      document.getElementById('adminMenu').style.display = 'none';
+      document.getElementById('logoutMenu').style.display = 'none';
+      
+      showToast('ออกจากระบบเรียบร้อยแล้ว');
+    });
+    
+    // เพิ่ม event listener ให้ปุ่มเพิ่มสินค้าลงตะกร้า
+    document.querySelectorAll('.btn-add-cart').forEach(button => {
+      button.addEventListener('click', function() {
+        const name = this.dataset.name;
+        const price = parseFloat(this.dataset.price);
+        const image = this.dataset.image;
+        addToCart(name, price, image);
+      });
+    });
+  </script>
+</body>
+</html>
